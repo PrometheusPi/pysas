@@ -1,7 +1,7 @@
 from dataclasses import dataclass
-from typing import Dict, Union
 
-Expr = Union["Num", "Var", "Add", "Sub", "Mul", "Div", "Pow"]
+# requires python 3.12+
+type Expr = Num | Var | Add | Sub | Mul | Div | Pow
 
 @dataclass(frozen=True)
 class Num:
