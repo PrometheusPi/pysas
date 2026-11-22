@@ -38,5 +38,6 @@ class Pow:
 
 if __name__ == "__main__":
     num1 = Num(5.0)
-    num2 = Num(2.5)
+    num2 = Var('x')
     add = Add(num1, num2)
+    print(add)
