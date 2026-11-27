@@ -1,4 +1,5 @@
 import re
+import nodes
 
 class Parser:
     def __init__(self, text: str):
@@ -17,8 +18,27 @@ class Parser:
         self.tokens = token_re.findall(text)
         self.pos = 0
 
+    def peek(self):
+        return self.tokens[self.pos] if self.pos < len(self.tokens) else None
+
+
+    def consume(self):
+        tok = self.peek()
+        self.pos += 1
+        return tok
+
+    def parse(self) -> nodes.Expr:
+        pass
 
 
 if __name__ == "__main__":
     test_string = "a * (2 + x) / 3.14"
-    print(f"{test_string} results in: {Parser(test_string).tokens}")
+    test_parser = Parser(test_string)
+    print(f"{test_string} results in: {test_parser.tokens}")
+
+    
+    while True:
+        res = test_parser.consume()
+        if res == None:
+            break
+        print(res)
