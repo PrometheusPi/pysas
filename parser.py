@@ -3,15 +3,15 @@ import nodes
 
 class Parser:
     def __init__(self, text: str):
-        numbers = "\d+(?:\.\d+)?" # possible numbers: integer: 1, 2, float: 3.4, not allowed 1e3, .5 1.
-        symbols = "[A-Za-z_][A-Za-z0-9]*" # possible names: a B c_d e_1 z_foc
-        operators = "[+\-*/^()]" # operators + - * / ^ and (...)
+        numbers = r"\d+(?:\.\d+)?" # possible numbers: integer: 1, 2, float: 3.4, not allowed 1e3, .5 1.
+        symbols = r"[A-Za-z_][A-Za-z0-9]*" # possible names: a B c_d e_1 z_foc
+        operators = r"[+\-*/^()]" # operators + - * / ^ and (...)
 
-        token_re = re.compile("\s*(" + # remove whitespace
+        token_re = re.compile(r"\s*(" + # remove whitespace
                               numbers + "|" +
                               symbols + "|" +
                               operators +
-                              ")\s*")
+                              r")\s*")
         # should I define this globaly?
 
         # findall() will skip charaters that do not match
