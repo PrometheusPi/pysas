@@ -27,16 +27,37 @@ class Parser:
         self.pos += 1
         return tok
 
+    # gegin recursive descent parsing (following operator precedence: +;- -> +;/ -> ^
     def parse(self) -> nodes.Expr:
+        expr = self.parse_add_sub()
+        if self.peak() is not None:
+            raise ValueError(f"Unexpected token: {self.peak()}")
+        return expr
+
+    def parse_add_sub(self) -> nodes.Expr:
+        node = self.parse_mul_div()
+        # if ad+ or - exists: node is laft hand sind of that node
+        lhs = node
+        while self.peak() in ('*', '/'):
+            op = self.consume()
+            rhs = self.parse_mul_div()
+            if op == '*':
+                node = nodes.Add(lhs, rhs)
+            elif op == '/':
+                node = nodes.Sub(lhs, rhs)
+            else:
+                raise ValueError(f"Unexpected operator: {op}, expected '*' or '/'")
+        return node
+
+    def parse_mul_div(self) -> nodes.Expr:
         pass
 
-
+        
 if __name__ == "__main__":
     test_string = "a * (2 + x) / 3.14"
     test_parser = Parser(test_string)
     print(f"{test_string} results in: {test_parser.tokens}")
 
-    
     while True:
         res = test_parser.consume()
         if res == None:
