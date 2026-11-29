@@ -38,19 +38,22 @@ class Parser:
         node = self.parse_mul_div()
         # if ad+ or - exists: node is laft hand sind of that node
         lhs = node
-        while self.peak() in ('*', '/'):
+        while self.peak() in ('+', '/'):
             op = self.consume()
             rhs = self.parse_mul_div()
-            if op == '*':
+            if op == '+':
                 node = nodes.Add(lhs, rhs)
-            elif op == '/':
+            elif op == '-':
                 node = nodes.Sub(lhs, rhs)
             else:
                 raise ValueError(f"Unexpected operator: {op}, expected '*' or '/'")
         return node
 
     def parse_mul_div(self) -> nodes.Expr:
-        pass
+        node = self.parser_pow()
+        lhs = node
+        while self.peek() in ('*', '/'):
+            pass
 
         
 if __name__ == "__main__":
