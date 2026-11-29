@@ -46,14 +46,25 @@ class Parser:
             elif op == '-':
                 node = nodes.Sub(lhs, rhs)
             else:
-                raise ValueError(f"Unexpected operator: {op}, expected '*' or '/'")
+                raise ValueError(f"Unexpected operator: {op}, expected '+' or '-'")
         return node
 
     def parse_mul_div(self) -> nodes.Expr:
         node = self.parser_pow()
         lhs = node
         while self.peek() in ('*', '/'):
-            pass
+            op = self.consume()
+            rhs = self.parse_pow()
+            if op == '*':
+                node = nodes.Mul(lhs, rhs)
+            elif op == '/':
+                node = nodes.Div(lhs, rhs)
+            else:
+                raise ValueError(f"Unexpected operator: {op}, expected '*' or '/'")
+        return node
+
+    def parser_pow(self) -> nodes.Expr:
+        pass
 
         
 if __name__ == "__main__":
