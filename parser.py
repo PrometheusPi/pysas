@@ -36,7 +36,7 @@ class Parser:
 
     def parse_add_sub(self) -> nodes.Expr:
         node = self.parse_mul_div()
-        # if ad+ or - exists: node is laft hand sind of that node
+        # if + or - exists: node is left hand side of that node
         lhs = node
         while self.peak() in ('+', '/'):
             op = self.consume()
