@@ -64,8 +64,16 @@ class Parser:
         return node
 
     def parser_pow(self) -> nodes.Expr:
-        pass
+        node = self.parser_unary()
+        lhs = node
+        if self.peek() == "^":
+            self.consume()
+            rhs = self.parse_pow()
+            node = nodes.Pow(lhs, rhs)
+        return node
 
+    def parse_unary(self) -> nodes.Expr:
+        pass
         
 if __name__ == "__main__":
     test_string = "a * (2 + x) / 3.14"
