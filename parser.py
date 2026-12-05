@@ -73,6 +73,17 @@ class Parser:
         return node
 
     def parse_unary(self) -> nodes.Expr:
+        tok = self.peek()
+        if tok == "+":
+            self.consume()
+            return self.parse_unary() # rerun until no signs are left
+        elif tok == "-":
+            self.comsume()
+            return nodes.Sub(0, self.parse_unary()) # convert -x to 0-x and rerun
+        else:
+            self.parse_primary()
+
+    def parse_primary(self) -> nodes.Expr:
         pass
         
 if __name__ == "__main__":
