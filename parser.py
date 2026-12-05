@@ -27,7 +27,7 @@ class Parser:
         self.pos += 1
         return tok
 
-    # gegin recursive descent parsing (following operator precedence: +;- -> +;/ -> ^
+    # begin recursive descent parsing (following operator precedence: +;- -> +;/ -> ^
     def parse(self) -> nodes.Expr:
         expr = self.parse_add_sub()
         if self.peak() is not None:
