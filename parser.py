@@ -30,7 +30,7 @@ class Parser:
     # begin recursive descent parsing (following operator precedence: +;- -> +;/ -> ^
     def parse(self) -> nodes.Expr:
         expr = self.parse_add_sub()
-        if self.peak() is not None:
+        if self.peek() is not None:
             raise ValueError(f"Unexpected token: {self.peak()}")
         return expr
 
@@ -38,7 +38,7 @@ class Parser:
         node = self.parse_mul_div()
         # if + or - exists: node is left hand side of that node
         lhs = node
-        while self.peak() in ('+', '/'):
+        while self.peek() in ('+', '/'):
             op = self.consume()
             rhs = self.parse_mul_div()
             if op == '+':
@@ -50,7 +50,7 @@ class Parser:
         return node
 
     def parse_mul_div(self) -> nodes.Expr:
-        node = self.parser_pow()
+        node = self.parse_pow()
         lhs = node
         while self.peek() in ('*', '/'):
             op = self.consume()
@@ -63,8 +63,8 @@ class Parser:
                 raise ValueError(f"Unexpected operator: {op}, expected '*' or '/'")
         return node
 
-    def parser_pow(self) -> nodes.Expr:
-        node = self.parser_unary()
+    def parse_pow(self) -> nodes.Expr:
+        node = self.parse_unary()
         lhs = node
         if self.peek() == "^":
             self.consume()
@@ -110,3 +110,8 @@ if __name__ == "__main__":
         if res == None:
             break
         print(res)
+
+    test_parser = Parser(test_string)
+    expr_tree = test_parser.parse()
+    
+    
