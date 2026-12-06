@@ -84,7 +84,21 @@ class Parser:
             self.parse_primary()
 
     def parse_primary(self) -> nodes.Expr:
-        pass
+        tok = self.consume()
+        if tok is None:
+            raise ValueError("Unexpected end of expression")
+        elif tok == "(":
+            expr = self.parse_add_sub() # start from top-level again
+            # check for closing parenthesis
+            if self.consume() != ")":
+                raise ValueError("Missing closing parenthesis")
+            return expr
+        elif re.fullmatch(r"\d+(:\.\d+)?", tok):
+            return nodes.Num(float(tok))
+        elif re.fullmatch(r"[A-Za-z_][A-Za-z0-0_]*", tok):
+            return nodes.Var(tok)
+        else:
+            ValueError(f"invalid token: {tok}")
         
 if __name__ == "__main__":
     test_string = "a * (2 + x) / 3.14"
