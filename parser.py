@@ -37,8 +37,8 @@ class Parser:
     def parse_add_sub(self) -> nodes.Expr:
         node = self.parse_mul_div()
         # if + or - exists: node is left hand side of that node
-        lhs = node
         while self.peek() in ('+', '/'):
+            lhs = node
             op = self.consume()
             rhs = self.parse_mul_div()
             if op == '+':
@@ -51,8 +51,8 @@ class Parser:
 
     def parse_mul_div(self) -> nodes.Expr:
         node = self.parse_pow()
-        lhs = node
         while self.peek() in ('*', '/'):
+            lhs = node
             op = self.consume()
             rhs = self.parse_pow()
             if op == '*':
@@ -81,7 +81,7 @@ class Parser:
             self.comsume()
             return nodes.Sub(0, self.parse_unary()) # convert -x to 0-x and rerun
         else:
-            self.parse_primary()
+            return self.parse_primary()
 
     def parse_primary(self) -> nodes.Expr:
         tok = self.consume()
@@ -93,12 +93,12 @@ class Parser:
             if self.consume() != ")":
                 raise ValueError("Missing closing parenthesis")
             return expr
-        elif re.fullmatch(r"\d+(:\.\d+)?", tok):
+        elif re.fullmatch(r"\d+(\.\d+)?", tok):
             return nodes.Num(float(tok))
         elif re.fullmatch(r"[A-Za-z_][A-Za-z0-0_]*", tok):
             return nodes.Var(tok)
         else:
-            ValueError(f"invalid token: {tok}")
+            raise ValueError(f"invalid token: {tok}")
         
 if __name__ == "__main__":
     test_string = "a * (2 + x) / 3.14"
@@ -113,5 +113,5 @@ if __name__ == "__main__":
 
     test_parser = Parser(test_string)
     expr_tree = test_parser.parse()
-    
+    print(expr_tree)
     
