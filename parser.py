@@ -3,14 +3,14 @@ import nodes
 
 class Parser:
     def __init__(self, text: str):
-        numbers = r"\d+(?:\.\d+)?" # possible numbers: integer: 1, 2, float: 3.4, not allowed 1e3, .5 1.
-        symbols = r"[A-Za-z_][A-Za-z0-9_]*" # possible names: a B c_d e_1 z_foc
-        operators = r"[+\-*/^()]" # operators + - * / ^ and (...)
+        self.numbers = r"\d+(?:\.\d+)?" # possible numbers: integer: 1, 2, float: 3.4, not allowed 1e3, .5 1.
+        self.symbols = r"[A-Za-z_][A-Za-z0-9_]*" # possible names: a B c_d e_1 z_foc
+        self.operators = r"[+\-*/^()]" # operators + - * / ^ and (...)
 
         token_re = re.compile(r"\s*(" + # remove whitespace
-                              numbers + "|" +
-                              symbols + "|" +
-                              operators +
+                              self.numbers + "|" +
+                              self.symbols + "|" +
+                              self.operators +
                               r")\s*")
         # should I define this globaly?
 
@@ -93,9 +93,9 @@ class Parser:
             if self.consume() != ")":
                 raise ValueError("Missing closing parenthesis")
             return expr
-        elif re.fullmatch(r"\d+(\.\d+)?", tok):
+        elif re.fullmatch(self.numbers, tok):
             return nodes.Num(float(tok))
-        elif re.fullmatch(r"[A-Za-z_][A-Za-z0-0_]*", tok):
+        elif re.fullmatch(self.symbols, tok):
             return nodes.Var(tok)
         else:
             raise ValueError(f"invalid token: {tok}")
