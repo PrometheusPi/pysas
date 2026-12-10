@@ -4,7 +4,7 @@ import nodes
 class Parser:
     def __init__(self, text: str):
         self.numbers = r"\d+(?:\.\d+)?" # possible numbers: integer: 1, 2, float: 3.4, not allowed 1e3, .5 1.
-        self.symbols = r"[A-Za-z_][A-Za-z0-9_]*" # possible names: a B c_d e_1 z_foc
+        self.symbols = r"[A-Za-z][A-Za-z0-9_]*" # possible names: a B c_d e_1 z_foc
         self.operators = r"[+\-*/^()]" # operators + - * / ^ and (...)
 
         token_re = re.compile(r"\s*(" + # remove whitespace
