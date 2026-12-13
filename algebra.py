@@ -13,6 +13,8 @@ def simplify(expr: nodes.Expr) -> nodes.Expr:
 
 if __name__ == "__main__":
     test_1num = parser.Parser("42").parse()
-    print(test_1num, "-->", simplify(test_1num))
+    if simplify(test_1num) != nodes.Num(42):
+        raise AssertionError("Numbers to not get returned")
     test_2nums = parser.Parser("12 + 8").parse()
-    print(test_2nums, "-->", simplify(test_2nums))
+    if simplify(test_2nums) != nodes.Num(20):
+        raise AssertionError("Adding two numbers fails")
