@@ -10,6 +10,10 @@ def simplify(expr: nodes.Expr) -> nodes.Expr:
         lhs, rhs = simplify(expr.left), simplify(expr.right)
         if isinstance(lhs, nodes.Num) and isinstance(rhs, nodes.Num):
             return nodes.Num(lhs.value + rhs.value)
+        if isinstance(lhs, nodes.Num) and lhs.value == 0:
+            return rhs
+        if isinstance(rhs, nodes.Num) and rhs.value == 0:
+            return lhs
 
 if __name__ == "__main__":
     test_1num = parser.Parser("42").parse()
@@ -18,3 +22,6 @@ if __name__ == "__main__":
     test_2nums = parser.Parser("12 + 8").parse()
     if simplify(test_2nums) != nodes.Num(20):
         raise AssertionError("Adding two numbers fails")
+    test_zero = parser.Parser("a + 0.0").parse()
+    if simplify(test_zero) != nodes.Var("a"):
+        raise AssertionError("Adding zero to variable does not simplify")
