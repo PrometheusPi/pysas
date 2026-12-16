@@ -31,13 +31,13 @@ class Parser:
     def parse(self) -> nodes.Expr:
         expr = self.parse_add_sub()
         if self.peek() is not None:
-            raise ValueError(f"Unexpected token: {self.peak()}")
+            raise ValueError(f"Unexpected token: {self.peek()}")
         return expr
 
     def parse_add_sub(self) -> nodes.Expr:
         node = self.parse_mul_div()
         # if + or - exists: node is left hand side of that node
-        while self.peek() in ('+', '/'):
+        while self.peek() in ('+', '-'):
             lhs = node
             op = self.consume()
             rhs = self.parse_mul_div()
