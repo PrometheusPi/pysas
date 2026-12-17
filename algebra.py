@@ -29,6 +29,11 @@ def simplify(expr: nodes.Expr) -> nodes.Expr:
         return nodes.Sub(lhs, rhs)
 
     if isinstance(expr, nodes.Mul):
+        lhs, rhs = simplify(expr.left), simplify(expr.right)
+        if isinstance(lhs, nodes.Num) and isinstance(rhs, nodes.Num):
+            return nodes.Num(lhs.value * rhs.value)
+        if (isinstance(lhs, nodes.Num) and lhs.value == 0) or (isinstance(rhs, nodes.Num) and rhs.value == 0):
+            return nodes.Num(0)
         return expr
     
 if __name__ == "__main__":
@@ -47,3 +52,6 @@ if __name__ == "__main__":
     test_doubleSub = parser.Parser("a - a").parse()
     if simplify(test_doubleSub) != nodes.Num(0):
         raise AssertionError("a-a=0 does not simplify")
+    test_zeroMum = parser.Parser("a * 0").parse()
+    if simplify(test_doubleSub) != nodes.Num(0):
+        raise AssertionError("a*0=0 does not simplify")
