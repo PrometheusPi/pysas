@@ -34,6 +34,15 @@ def simplify(expr: nodes.Expr) -> nodes.Expr:
             return nodes.Num(lhs.value * rhs.value)
         if (isinstance(lhs, nodes.Num) and lhs.value == 0) or (isinstance(rhs, nodes.Num) and rhs.value == 0):
             return nodes.Num(0)
+        if isinstance(lhs, nodes.Num) and lhs.value == 1:
+            return rhs
+        if isinstance(rhs, nodes.Num) and rhs.value == 1:
+            return lhs
+        if lhs == rhs:
+            return simplify(nodes.Pow(lhs, nodes.Num(2)))
+        return expr
+
+    if isinstance(expr, nodes.Pow):
         return expr
     
 if __name__ == "__main__":
@@ -52,6 +61,12 @@ if __name__ == "__main__":
     test_doubleSub = parser.Parser("a - a").parse()
     if simplify(test_doubleSub) != nodes.Num(0):
         raise AssertionError("a-a=0 does not simplify")
-    test_zeroMum = parser.Parser("a * 0").parse()
-    if simplify(test_doubleSub) != nodes.Num(0):
+    test_zeroMul = parser.Parser("a * 0").parse()
+    if simplify(test_zeroMul) != nodes.Num(0):
         raise AssertionError("a*0=0 does not simplify")
+    test_oneMul = parser.Parser("a * 1").parse()
+    if simplify(test_oneMul) != nodes.Var('a'):
+        raise AssertionError("a*a=a^2 does not simplify")
+    test_doubleMul = parser.Parser("a * a").parse()
+    if simplify(test_doubleMul) != nodes.Pow(nodes.Var('a'), nodes.Num(2)):
+        raise AssertionError("a*a=a^2 does not simplify")
