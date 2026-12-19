@@ -42,6 +42,11 @@ def simplify(expr: nodes.Expr) -> nodes.Expr:
             return simplify(nodes.Pow(lhs, nodes.Num(2)))
         return expr
 
+    if isinstance(expr, nodes.Div):
+        lhs, rhs = simplify(expr.left), simplify(expr.right)
+        if isinstance(rhs, nodes.Num) and rhs.value == 0:
+            raise ZeroDivisionError("Division by zero")
+    
     if isinstance(expr, nodes.Pow):
         return expr
     
@@ -70,3 +75,10 @@ if __name__ == "__main__":
     test_doubleMul = parser.Parser("a * a").parse()
     if simplify(test_doubleMul) != nodes.Pow(nodes.Var('a'), nodes.Num(2)):
         raise AssertionError("a*a=a^2 does not simplify")
+    test_divByZero = parser.Parser("a / 0").parse()
+    try:
+        simplify(test_divByZero)
+    except ZeroDivisionError:
+        pass
+    else:
+        raise AssertionError("a/0 did not trigger an error")
