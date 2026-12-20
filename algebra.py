@@ -46,6 +46,13 @@ def simplify(expr: nodes.Expr) -> nodes.Expr:
         lhs, rhs = simplify(expr.left), simplify(expr.right)
         if isinstance(rhs, nodes.Num) and rhs.value == 0:
             raise ZeroDivisionError("Division by zero")
+        if isinstance(rhs, nodes.Num) and rhs.value == 1:
+            return lhs
+        if isinstance(lhs, nodes.Num) and lhs.value == 0:
+            return nodes.Num(0)
+        if lhs == rhs:
+            return nodes.Num(1)
+        return nodes.Div(lhs, rhs)
     
     if isinstance(expr, nodes.Pow):
         return expr
@@ -71,7 +78,7 @@ if __name__ == "__main__":
         raise AssertionError("a*0=0 does not simplify")
     test_oneMul = parser.Parser("a * 1").parse()
     if simplify(test_oneMul) != nodes.Var('a'):
-        raise AssertionError("a*a=a^2 does not simplify")
+        raise AssertionError("a*1=a does not simplify")
     test_doubleMul = parser.Parser("a * a").parse()
     if simplify(test_doubleMul) != nodes.Pow(nodes.Var('a'), nodes.Num(2)):
         raise AssertionError("a*a=a^2 does not simplify")
@@ -82,3 +89,13 @@ if __name__ == "__main__":
         pass
     else:
         raise AssertionError("a/0 did not trigger an error")
+    test_divByOne = parser.Parser("a / 1").parse()
+    if simplify(test_divByOne) != nodes.Var('a'):
+        raise AssertionError("a/1=a does not simplify")
+    test_divZero = parser.Parser("0 / a").parse()
+    if simplify(test_divZero) != nodes.Num(0):
+        raise AssertionError("0/a=0 does not simplify")
+    test_divSame = parser.Parser("a / a").parse()
+    if simplify(test_divSame) != nodes.Num(1):
+        raise AssertionError("a/a=1 does not simplify")
+    
