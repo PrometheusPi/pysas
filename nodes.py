@@ -33,8 +33,8 @@ class Div:
 
 @dataclass(frozen=True)
 class Pow:
-    left: Expr
-    right: Expr
+    base: Expr
+    exp: Expr
 
 if __name__ == "__main__":
     num1 = Num(5.0)
