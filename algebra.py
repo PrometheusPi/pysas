@@ -55,7 +55,14 @@ def simplify(expr: nodes.Expr) -> nodes.Expr:
         return nodes.Div(lhs, rhs)
     
     if isinstance(expr, nodes.Pow):
-        return expr
+        base, exponent = simplify(expr.base), simplify(expr.exp)
+        if isinstance(exponent, nodes.Num) and exponent.value == 0:
+            return nodes.Num(1)
+        if isinstance(exponent, nodes.Num) and exponent.value == 1:
+            return base
+        if isinstance(base, nodes.Num) and isinstance(exponent, nodes.Num):
+            return nodes.Num(base.value ** exponent.value)
+        return nodes.Pow(base, exponent)
     
 if __name__ == "__main__":
     test_1num = parser.Parser("42").parse()
@@ -98,4 +105,13 @@ if __name__ == "__main__":
     test_divSame = parser.Parser("a / a").parse()
     if simplify(test_divSame) != nodes.Num(1):
         raise AssertionError("a/a=1 does not simplify")
+    test_powZero = parser.Parser("a^0").parse()
+    if simplify(test_powZero) != nodes.Num(1):
+        raise AssertionError("a^0=0 does not simplify")
+    test_powOne = parser.Parser("a^1").parse()
+    if simplify(test_powOne) != nodes.Var('a'):
+        raise AssertionError("a^1=a does not simplify")
+    test_powNum = parser.Parser("(1+2)^4").parse()
+    if simplify(test_powNum) != nodes.Num(81):
+        raise AssertionError("(1+2)^3=81 does not simplify")
     
