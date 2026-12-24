@@ -3,7 +3,23 @@ import parser
 import algebra
 
 def diff(expr: nodes.Expr, var: str) -> nodes.Expr:
+    variable = nodes.Var(var)
     if isinstance(expr, nodes.Num):
         return nodes.Num(0)
+    if isinstance(expr, nodes.Var):
+        if expr == variable:
+            return nodes.Num(1)
+        else:
+            return nodes.Num(0)
 
 
+if __name__ == '__main__':
+    test_num = parser.Parser('12').parse()
+    if diff(test_num, 'x') != nodes.Num(0):
+        raise AssertionError("d/dx 12 = 0 not fulfilled")
+    test_varx = parser.Parser("x").parse()
+    if diff(test_varx, 'x') != nodes.Num(1):
+        raise AssertionError("d/dx x = 1 not fulfilled")
+    test_vara = parser.Parser("a").parse()
+    if diff(test_vara, 'x') != nodes.Num(0):
+        raise AssertionError("d/dx a = 0 not fulfilled")
