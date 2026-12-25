@@ -11,6 +11,12 @@ def diff(expr: nodes.Expr, var: str) -> nodes.Expr:
             return nodes.Num(1)
         else:
             return nodes.Num(0)
+    if isinstance(expr, nodes.Add):
+        return algebra.simplify(nodes.Add(
+            diff(expr.left, var), diff(expr.right, var)))
+    if isinstance(expr, nodes.Sub):
+        return algebra.simplify(nodes.Sub(
+            diff(expr.left, var), diff(expr.right, var)))
 
 
 if __name__ == '__main__':
@@ -23,3 +29,6 @@ if __name__ == '__main__':
     test_vara = parser.Parser("a").parse()
     if diff(test_vara, 'x') != nodes.Num(0):
         raise AssertionError("d/dx a = 0 not fulfilled")
+    test_sum = parser.Parser("x + a").parse()
+    if diff(test_sum, 'x') != nodes.Num(1):
+        raise AssertionError("d/dx (x +a) = 1 not fulfilled")
