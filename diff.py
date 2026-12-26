@@ -3,11 +3,17 @@ import parser
 import algebra
 
 def diff(expr: nodes.Expr, var: str) -> nodes.Expr:
-    variable = nodes.Var(var)
+    if isinstance(var, str):
+        var = nodes.Var(var)
+    elif isinstance(var, nodes.Var):
+        pass
+    else:
+        raise TypeError("var needs to be a str or a nodes.Var")
+    
     if isinstance(expr, nodes.Num):
         return nodes.Num(0)
     if isinstance(expr, nodes.Var):
-        if expr == variable:
+        if expr == var:
             return nodes.Num(1)
         else:
             return nodes.Num(0)
@@ -30,5 +36,5 @@ if __name__ == '__main__':
     if diff(test_vara, 'x') != nodes.Num(0):
         raise AssertionError("d/dx a = 0 not fulfilled")
     test_sum = parser.Parser("x + a").parse()
-    if diff(test_sum, 'x') != nodes.Num(1):
+    if diff(test_sum, nodes.Var('x')) != nodes.Num(1):
         raise AssertionError("d/dx (x +a) = 1 not fulfilled")
