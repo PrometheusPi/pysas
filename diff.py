@@ -51,3 +51,6 @@ if __name__ == '__main__':
     test_mul = parser.Parser("12*x").parse()
     if diff(test_mul, 'x') != nodes.Num(12):
         raise AssertionError("d/dx 12*x = 12 not fulfilled")
+    test_div = parser.Parser("x/x").parse()
+    if diff(test_div, 'x') != nodes.Num(0):
+        raise AssertionError("d/dx x/x = 0 not fulfilled")
