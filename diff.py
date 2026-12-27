@@ -28,6 +28,12 @@ def diff(expr: nodes.Expr, var: str) -> nodes.Expr:
             nodes.Mul(diff(expr.left, var), expr.right),
             nodes.Mul(expr.left, diff(expr.right, var))
             ))
+    if isinstance(expr, nodes.Div):
+        num = nodes.Sub(
+            nodes.Mul(diff(expr.left, var), expr.right),
+            nodes.Mul(expr.left, diff(expr.right, var))
+        )
+        return algebra.simplify(nodes.Div(num, nodes.Pow(expr.right, nodes.Num(2))))
 
 if __name__ == '__main__':
     test_num = parser.Parser('12').parse()
