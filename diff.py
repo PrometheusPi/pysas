@@ -34,7 +34,18 @@ def diff(expr: nodes.Expr, var: str) -> nodes.Expr:
             nodes.Mul(expr.left, diff(expr.right, var))
         )
         return algebra.simplify(nodes.Div(num, nodes.Pow(expr.right, nodes.Num(2))))
-
+    if isinstance(expr, nodes.Pow):
+        if isinstance(expr.exp, nodes.Num):
+            c = expr.exp.value
+            return algebra.simplify(
+                nodes.Mul(
+                    nodes.Mul(nodes.Num(c),
+                              nodes.Pow(expr.base, nodes.Num(c-1))),
+                    diff(expr.base, var))
+            )
+        raise NotImplementedError("non-number exponent not supported by diff")
+    return nodes.Num(0)
+    
 if __name__ == '__main__':
     test_num = parser.Parser('12').parse()
     if diff(test_num, 'x') != nodes.Num(0):
@@ -54,3 +65,7 @@ if __name__ == '__main__':
     test_div = parser.Parser("x/x").parse()
     if diff(test_div, 'x') != nodes.Num(0):
         raise AssertionError("d/dx x/x = 0 not fulfilled")
+    test_poly = parser.Parser("x^12").parse()
+    solution_poly = parser.Parser("12 * x^11").parse()
+    if diff(test_poly, 'x') != solution_poly:
+        raise AssertionError("d/dx x^12 = 12 x^11 not fulfilled")
