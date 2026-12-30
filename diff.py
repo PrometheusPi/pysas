@@ -69,3 +69,9 @@ if __name__ == '__main__':
     solution_poly = parser.Parser("12 * x^11").parse()
     if diff(test_poly, 'x') != solution_poly:
         raise AssertionError("d/dx x^12 = 12 x^11 not fulfilled")
+    test_poly = parser.Parser("(x^3-2*x^2+x+3)/(x^2+1)").parse()
+    solution_poly = parser.Parser("((3*x^2-2*2*x^1+1)*(x^2+1) - (x^3-2*x^2+x+3)*(2*x^1))/((x^2+1)^2)").parse()
+    print(diff(test_poly, 'x'))
+    print(solution_poly)
+    if diff(test_poly, 'x') != solution_poly:
+        raise AssertionError("complex test failed")
