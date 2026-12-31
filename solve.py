@@ -1,0 +1,13 @@
+import nodes
+import parser
+import algebra
+
+def linear_coeffs(expr: nodes.Expr, var: str) -> tuple[float, float]:
+    expr = algebra.simplify(expr)
+    if isinstance(expr, nodes.Num):
+        return (0.0, expr.value)
+
+if __name__ == "__main__":
+    test_num = parser.Parser("12").parse()
+    if linear_coeffs(test_num, 'x') != (0.0, 12.0):
+        raise AssertionError("linear_coeffs fails: number")
